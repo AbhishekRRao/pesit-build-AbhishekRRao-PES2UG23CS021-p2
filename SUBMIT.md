@@ -19,9 +19,11 @@ Open http://127.0.0.1:5000/ in a browser.
 
 ## One thing the AI got wrong and how I caught it
 
+The AI initially provided incorrect expected and collected totals for the dataset. I caught this by running the reconciliation script and comparing the actual output with the figures suggested by the AI. I verified the amounts against the original CSV records and confirmed that the reconciliation logic was correct, but the AI's predicted totals were inaccurate. This taught me to verify AI-generated results rather than blindly trusting them.
 
 ## One bug I hit and how I fixed it
 
+While testing amount parsing, I encountered a decimal.InvalidOperation error because shipment SF3022 contained the amount "1,250" instead of a plain numeric value. I reproduced the issue by removing comma handling from the parsing function. I fixed it by removing commas and whitespace before converting the amount to Decimal, and verified the fix by rerunning the reconciliation program and unit tests.
 
 ## What I would do with more time
 
